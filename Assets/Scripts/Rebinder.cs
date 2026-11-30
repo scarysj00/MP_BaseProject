@@ -12,7 +12,7 @@ public class Rebinder : MonoBehaviour
     void Start()
     {
         // 이전에 저장한 리바인딩이 있으면 불러온다
-        string saved = PlayerPrefs.GetString(SaveKey, "");
+        string saved = PlatformServiceFactory.Get().LoadString(SaveKey, "");
         if (!string.IsNullOrEmpty(saved)) player.Controls.LoadBindingOverridesFromJson(saved);
         UpdateLabel();
     }
@@ -27,7 +27,8 @@ public class Rebinder : MonoBehaviour
         {
             op.Dispose();
             action.Enable();
-            PlayerPrefs.SetString(SaveKey, player.Controls.SaveBindingOverridesAsJson());
+            //PlayerPrefs.SetString(SaveKey, player.Controls.SaveBindingOverridesAsJson());
+            PlatformServiceFactory.Get().SaveString(SaveKey, player.Controls.SaveBindingOverridesAsJson());
         })
         .Start();
     }
